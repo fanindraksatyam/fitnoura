@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>FitNoura | Enteric coated lactoferrin 300 mg, with the lab report</title>
   <meta name="description" content="FitNoura lactoferrin: 300 mg freeze-dried bovine lactoferrin in an enteric coated capsule, made in the USA. Read the independent lab report for the current lot and see who owns the brand.">
-  <meta name="theme-color" content="#0c0d10">
+  <meta name="theme-color" content="#1e1b4b">
   <link rel="canonical" href="https://www.fitnoura.com/">
   <link rel="icon" href="assets/images/favicon.ico" type="image/x-icon">
 
@@ -22,18 +22,17 @@
 
   <style>
     :root {
-      --paper: #f5f2ea;
-      --card: #fffdf8;
-      --ink: #14171f;
-      --slate: #383f50;
-      --muted: #5c6373;
-      --rule: #d9d3c4;
-      --black: #0c0d10;
-      --yellow: #ffbf11;
-      --blue: #00adec;
-      --blue-ink: #006f9a;
-      --orange: #f7691d;
-      --pass: #1f7a4d;
+      --paper: #f8fafc;
+      --card: #ffffff;
+      --ink: #1e1b4b;
+      --slate: #334155;
+      --muted: #64748b;
+      --rule: #dbe3f4;
+      --black: #1e1b4b;
+      --yellow: #0ea5e9;
+      --blue: #38bdf8;
+      --blue-ink: #0369a1;
+      --tint: #e0f2fe;
 
       --sans: "Archivo", "Helvetica Neue", Arial, sans-serif;
       --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
@@ -49,7 +48,7 @@
     body {
       margin: 0;
       background: var(--paper);
-      color: var(--ink);
+      color: #0f172a;
       font-family: var(--sans);
       font-size: 17px;
       line-height: 1.6;
@@ -71,6 +70,7 @@
       font-family: var(--mono); font-size: 12.5px; letter-spacing: 0.1em; text-transform: uppercase;
       color: var(--muted); display: block; margin-bottom: 18px;
     }
+    h1, h2, h3 { color: var(--ink); }
     h1, h2 { font-stretch: 112%; font-weight: 800; letter-spacing: -0.02em; line-height: 1.02; text-wrap: balance; }
     h1 { font-size: clamp(40px, 5.4vw, 74px); }
     h2 { font-size: clamp(32px, 4.2vw, 56px); }
@@ -80,32 +80,32 @@
 
     /* The slanted bars come from the bottle label. */
     .bars { height: 22px; background: repeating-linear-gradient(115deg, var(--bar, var(--yellow)) 0 46px, transparent 46px 62px); }
-    .bars.blue { --bar: var(--blue); }
+    .bars.blue { --bar: #4f46e5; }
 
     /* Buttons */
     .btn {
       display: inline-flex; align-items: center; gap: 10px;
       font: 700 16px/1 var(--sans); font-stretch: 105%;
-      padding: 17px 24px; border: 2px solid var(--ink); border-radius: 4px;
+      padding: 17px 24px; border: 2px solid var(--ink); border-radius: 10px;
       text-decoration: none; cursor: pointer;
-      transition: transform 160ms var(--ease), box-shadow 160ms var(--ease), background-color 160ms;
+      transition: transform 160ms var(--ease), background-color 160ms, border-color 160ms;
     }
-    .btn-main { background: var(--ink); color: #fff; box-shadow: 4px 4px 0 var(--yellow); }
-    .btn-main:hover { color: #fff; transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--yellow); }
-    .btn-main:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--yellow); }
+    .btn-main { background: var(--ink); color: #fff; }
+    .btn-main:hover { color: #fff; background: #312e81; border-color: #312e81; }
+    .btn:active { transform: translateY(1px); }
     .btn-plain { background: transparent; color: var(--ink); }
     .btn-plain:hover { background: var(--ink); color: #fff; }
     .btn .arrow { transition: transform 160ms var(--ease); }
     .btn:hover .arrow { transform: translateX(3px); }
 
     /* Header */
-    .site-head { position: sticky; top: 0; z-index: 50; background: rgba(245, 242, 234, 0.94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--rule); }
+    .site-head { position: sticky; top: 0; z-index: 50; background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--rule); }
     .site-head .wrap { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 68px; }
     .site-head img { height: 34px; width: auto; }
     .site-nav { display: flex; align-items: center; gap: 28px; }
     .site-nav a:not(.btn) { color: var(--ink); text-decoration: none; font-size: 15px; font-weight: 500; padding: 8px 0; background: linear-gradient(var(--ink), var(--ink)) left bottom / 0 2px no-repeat; transition: background-size 200ms var(--ease); }
     .site-nav a:not(.btn):hover { background-size: 100% 2px; }
-    .site-nav .btn { padding: 12px 16px; font-size: 14px; box-shadow: 3px 3px 0 var(--yellow); }
+    .site-nav .btn { padding: 12px 16px; font-size: 14px; }
 
     /* Hero */
     .hero { padding: clamp(32px, 4vw, 56px) 0 0; overflow: hidden; }
@@ -120,18 +120,7 @@
     .hero-shot { position: relative; align-self: stretch; display: flex; align-items: flex-end; justify-content: center; min-height: 460px; }
     .hero-shot::before { content: ""; position: absolute; inset: 9% 0 0 0; background: var(--yellow); }
     .hero-shot::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 22px; background: repeating-linear-gradient(115deg, var(--black) 0 46px, transparent 46px 62px); }
-    .hero-shot img { position: relative; z-index: 1; height: min(64vh, 600px); width: auto; margin-bottom: 22px; filter: drop-shadow(0 26px 22px rgba(12, 13, 16, 0.32)); }
-
-    @media (prefers-reduced-motion: no-preference) {
-      .hero-copy > * { animation: rise 640ms var(--ease) both; }
-      .hero-copy > :nth-child(2) { animation-delay: 70ms; }
-      .hero-copy > :nth-child(3) { animation-delay: 140ms; }
-      .hero-copy > :nth-child(4) { animation-delay: 210ms; }
-      .hero-copy > :nth-child(5) { animation-delay: 280ms; }
-      .hero-shot img { animation: settle 820ms var(--ease) both; }
-    }
-    @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
-    @keyframes settle { from { opacity: 0; transform: translateY(28px); } }
+    .hero-shot img { position: relative; z-index: 1; height: min(64vh, 600px); width: auto; margin-bottom: 22px; filter: drop-shadow(0 26px 22px rgba(30, 27, 75, 0.35)); }
 
     /* What is in the bottle */
     .contents-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); gap: clamp(32px, 6vw, 96px); align-items: start; margin-top: 48px; }
@@ -140,8 +129,8 @@
     .ledger b { font-weight: 700; }
     .ledger span { color: var(--slate); }
     .ledger small { display: block; font-family: var(--mono); font-size: 12px; color: var(--muted); margin-top: 6px; }
-    .facts { background: #fff; border: 2px solid var(--black); padding: 18px 20px 20px; color: #000; }
-    .facts h3 { font-size: 30px; font-weight: 900; font-stretch: 100%; letter-spacing: -0.01em; text-transform: uppercase; line-height: 1; }
+    .facts { background: #fff; border: 2px solid #000; padding: 18px 20px 20px; color: #000; }
+    .facts h3 { color: #000; font-size: 30px; font-weight: 900; font-stretch: 100%; letter-spacing: -0.01em; text-transform: uppercase; line-height: 1; }
     .facts p { font-size: 15px; line-height: 1.45; }
     .facts .bar { border-top: 8px solid #000; margin: 8px 0; }
     .facts .thin { border-top: 1px solid #000; margin: 6px 0; }
@@ -150,26 +139,26 @@
     .facts .other { margin-top: 12px; font-size: 14px; }
 
     /* Lab report */
-    .lab { background: var(--black); color: #f3f1ea; padding: 0; }
+    .lab { background: var(--black); color: #eef2ff; padding: 0; }
     .lab .inner { padding: var(--section) 0; }
-    .lab .label { color: var(--yellow); }
+    .lab .label { color: var(--blue); }
     .lab h2 { color: #fff; }
-    .lab .lede { color: #c9c7bf; margin-top: 22px; }
-    .lab a { color: var(--yellow); }
+    .lab .lede { color: #c7d2fe; margin-top: 22px; }
+    .lab a { color: #7dd3fc; }
     .lab a:hover { color: #fff; }
     .lab-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 380px); gap: clamp(32px, 5vw, 80px); align-items: start; margin-top: 56px; }
     .lab table { width: 100%; border-collapse: collapse; font-family: var(--mono); font-size: 14px; }
     .lab caption { text-align: left; font-family: var(--sans); font-weight: 700; font-size: 18px; color: #fff; padding-bottom: 12px; }
-    .lab th { text-align: left; font-weight: 400; color: #8f8d86; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; padding: 8px 12px 8px 0; border-bottom: 1px solid #3a3b40; }
-    .lab td { padding: 11px 12px 11px 0; border-bottom: 1px solid #26272b; }
+    .lab th { text-align: left; font-weight: 400; color: #a5b4fc; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; padding: 8px 12px 8px 0; border-bottom: 1px solid rgba(199, 210, 254, 0.35); }
+    .lab td { padding: 11px 12px 11px 0; border-bottom: 1px solid rgba(199, 210, 254, 0.16); }
     .lab td:first-child { font-family: var(--sans); font-size: 16px; color: #fff; }
-    .lab .ok { color: #6fdc9f; }
+    .lab .ok { color: #6ee7b7; }
     .lab table + table { margin-top: 44px; }
-    .lab-note { margin-top: 28px; font-size: 15px; color: #b3b1a9; border-left: 3px solid var(--yellow); padding-left: 16px; max-width: 40em; }
+    .lab-note { margin-top: 28px; font-size: 15px; color: #c7d2fe; border-left: 3px solid var(--blue); padding-left: 16px; max-width: 40em; }
     .report { display: block; background: #fff; padding: 10px; transform: rotate(1.2deg); transition: transform 240ms var(--ease); }
     .report:hover { transform: rotate(0deg) scale(1.02); }
     .report img { width: 100%; }
-    .report-meta { margin-top: 22px; display: grid; gap: 6px; font-family: var(--mono); font-size: 13px; color: #b3b1a9; }
+    .report-meta { margin-top: 22px; display: grid; gap: 6px; font-family: var(--mono); font-size: 13px; color: #c7d2fe; }
     .report-meta b { color: #fff; font-weight: 500; }
 
     /* Coating */
@@ -179,19 +168,19 @@
     .path li { counter-increment: step; position: relative; padding: 0 0 36px 36px; }
     .path li:last-child { padding-bottom: 0; }
     .path li::before { content: counter(step); position: absolute; left: -17px; top: -2px; width: 32px; height: 32px; border-radius: 50%; background: var(--ink); color: #fff; font: 500 14px/32px var(--mono); text-align: center; }
-    .path li:last-child::before { background: var(--yellow); color: var(--ink); }
+    .path li:last-child::before { background: var(--yellow); color: #fff; }
     .path p { color: var(--slate); margin-top: 6px; }
-    .take { margin-top: 44px; background: var(--yellow); padding: 24px 26px; }
+    .take { margin-top: 44px; background: var(--tint); border-left: 4px solid var(--yellow); padding: 24px 26px; }
     .take h3 { margin-bottom: 6px; }
 
     /* Owner */
     .owner { background: var(--card); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
     .owner-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: clamp(32px, 6vw, 96px); align-items: start; }
     .owner-text p { margin-top: 22px; font-size: 19px; line-height: 1.6; color: var(--slate); max-width: 33em; }
-    .owner-text p:first-of-type { color: var(--ink); }
+    .owner-text p:first-of-type { color: #0f172a; }
     .sign { margin-top: 28px; font-weight: 700; }
     .sign span { display: block; font-weight: 400; color: var(--muted); font-size: 15px; }
-    .contact { border: 2px solid var(--ink); background: var(--paper); }
+    .contact { border: 1px solid var(--rule); border-radius: 14px; background: var(--paper); overflow: hidden; }
     .contact div { padding: 18px 22px; border-bottom: 1px solid var(--rule); }
     .contact div:last-child { border-bottom: 0; }
     .contact dt { font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
@@ -225,15 +214,13 @@
     .reading p { margin-top: 18px; font-size: 15px; color: var(--muted); max-width: 44em; }
 
     /* Close + footer */
-    .close { background: var(--yellow); padding: clamp(56px, 7vw, 96px) 0; }
+    .close { background: var(--tint); padding: clamp(56px, 7vw, 96px) 0; }
     .close .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 28px; }
     .close h2 { max-width: 14em; }
-    .close .btn-main { box-shadow: 4px 4px 0 #fff; }
-    .close .btn-main:hover { box-shadow: 6px 6px 0 #fff; }
-    footer { background: var(--black); color: #b3b1a9; font-size: 14px; }
+    footer { background: var(--black); color: #c7d2fe; font-size: 14px; }
     footer .wrap { padding-top: 44px; padding-bottom: 44px; display: grid; grid-template-columns: 1fr 1fr; gap: 28px 48px; }
     footer a { color: #fff; }
-    footer .fda { border: 1px solid #3a3b40; padding: 16px 18px; line-height: 1.55; }
+    footer .fda { border: 1px solid rgba(199, 210, 254, 0.3); padding: 16px 18px; line-height: 1.55; }
     footer .who { line-height: 1.7; }
 
     @media (max-width: 900px) {
@@ -304,8 +291,7 @@
 
     <section id="contents" aria-labelledby="contents-h">
       <div class="wrap">
-        <span class="label">What is in the bottle</span>
-        <h2 id="contents-h">Three ingredients, all of them on the label</h2>
+                <h2 id="contents-h">Three ingredients, all of them on the label</h2>
         <div class="contents-grid">
           <ul class="ledger">
             <li><b>Lactoferrin, 300 mg</b><span>A protein from cow's milk, freeze dried, from grass-fed herds. In the raw powder, lactoferrin makes up at least 95% of the protein.<small>Source: raw material supplier's specification sheet</small></span></li>
@@ -388,8 +374,7 @@
     <section id="coating" aria-labelledby="coating-h">
       <div class="wrap coat-grid">
         <div>
-          <span class="label">The coating</span>
-          <h2 id="coating-h">It looks like a plain capsule. The coating is the shell.</h2>
+                    <h2 id="coating-h">It looks like a plain capsule. The coating is the shell.</h2>
           <p class="lede">Two buyers wrote on Amazon that these don't look enteric coated. They are right about the look. An enteric coating on a capsule is clear, so a coated shell and an uncoated one look the same in your hand.</p>
           <p class="lede">The older label only said "delayed release". The next label run prints "enteric coated" on the front. The capsule is the same one.</p>
         </div>
@@ -410,8 +395,7 @@
     <section class="owner" id="owner" aria-labelledby="owner-h">
       <div class="wrap owner-grid">
         <div class="owner-text">
-          <span class="label">Who owns FitNoura</span>
-          <h2 id="owner-h">Owned by a family in India, made in the USA</h2>
+                    <h2 id="owner-h">Owned by a family in India, made in the USA</h2>
           <p>I'm Fanindra Chaubey. I started FitNoura and I own it with my family. We run the brand from India.</p>
           <p>We don't own a factory. A contract manufacturer in the United States fills and bottles the capsules, an independent lab in Arizona tests them, and Amazon ships them from its US warehouses.</p>
           <p>A buyer once wrote that our old website hid all of this, and that they stopped trusting the product when they found out for themselves. They had a point, so it is written here now. If you want to know anything else about how this product is made, ask me.</p>
@@ -429,8 +413,7 @@
     <section id="questions" aria-labelledby="questions-h">
       <div class="wrap qa-grid">
         <div>
-          <span class="label">Questions buyers asked</span>
-          <h2 id="questions-h">Answers to the reviews, including the hard ones.</h2>
+                    <h2 id="questions-h">Answers to the reviews, including the hard ones.</h2>
           <div class="rating">
             <b>4.1</b>
             <span>out of 5 from 48 ratings on Amazon,<br>December 2026</span>
