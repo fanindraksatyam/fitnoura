@@ -2,665 +2,501 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Fitnoura | Immune Support</title>
-    <!-- Favicon -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FitNoura | Enteric coated lactoferrin 300 mg, with the lab report</title>
+  <meta name="description" content="FitNoura lactoferrin: 300 mg freeze-dried bovine lactoferrin in an enteric coated capsule, made in the USA. Read the independent lab report for the current lot and see who owns the brand.">
+  <meta name="theme-color" content="#0c0d10">
+  <link rel="canonical" href="https://www.fitnoura.com/">
   <link rel="icon" href="assets/images/favicon.ico" type="image/x-icon">
-  
-  <!-- Tailwind CSS via CDN for styling -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  
-  <!-- Lucide Icons via CDN for standard icons -->
-  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="FitNoura enteric coated lactoferrin, 300 mg">
+  <meta property="og:description" content="Made in the USA. The independent lab report for the current lot is on the page, and so is the name of the owner.">
+  <meta property="og:url" content="https://www.fitnoura.com/">
+  <meta property="og:image" content="https://www.fitnoura.com/assets/images/share.jpg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/images/bottle.webp" fetchpriority="high">
 
   <style>
+    :root {
+      --paper: #f5f2ea;
+      --card: #fffdf8;
+      --ink: #14171f;
+      --slate: #383f50;
+      --muted: #5c6373;
+      --rule: #d9d3c4;
+      --black: #0c0d10;
+      --yellow: #ffbf11;
+      --blue: #00adec;
+      --blue-ink: #006f9a;
+      --orange: #f7691d;
+      --pass: #1f7a4d;
 
-    /* Prevent mobile horizontal page drag/blank side space */
-    html, body {
-      width: 100%;
-      max-width: 100%;
-      min-width: 0;
-      overflow-x: hidden !important;
-      overscroll-behavior-x: none;
+      --sans: "Archivo", "Helvetica Neue", Arial, sans-serif;
+      --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+      --wrap: 1180px;
+      --gutter: clamp(20px, 4vw, 48px);
+      --section: clamp(72px, 9vw, 132px);
+      --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
     }
 
-    html {
-      position: relative;
-    }
-
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 84px; -webkit-text-size-adjust: 100%; }
     body {
-      position: relative;
       margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 17px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
     }
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: var(--blue-ink); text-underline-offset: 3px; }
+    a:hover { color: var(--ink); }
+    :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+    h1, h2, h3, p, dl, dd, ul, ol, figure, table { margin: 0; }
+    ul, ol { padding: 0; list-style: none; }
 
-    *, *::before, *::after {
-      box-sizing: border-box;
-    }
+    .wrap { width: 100%; max-width: calc(var(--wrap) + var(--gutter) * 2); margin: 0 auto; padding: 0 var(--gutter); }
+    .skip { position: absolute; left: 12px; top: -60px; background: var(--ink); color: #fff; padding: 10px 14px; z-index: 100; }
+    .skip:focus { top: 12px; color: #fff; }
 
-    img, svg, video, canvas {
-      max-width: 100%;
+    .mono { font-family: var(--mono); font-size: 13px; letter-spacing: 0.02em; }
+    .label {
+      font-family: var(--mono); font-size: 12.5px; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--muted); display: block; margin-bottom: 18px;
     }
+    h1, h2 { font-stretch: 112%; font-weight: 800; letter-spacing: -0.02em; line-height: 1.02; text-wrap: balance; }
+    h1 { font-size: clamp(40px, 5.4vw, 74px); }
+    h2 { font-size: clamp(32px, 4.2vw, 56px); }
+    h3 { font-size: 20px; font-weight: 700; line-height: 1.25; }
+    .lede { font-size: clamp(18px, 1.5vw, 21px); line-height: 1.55; color: var(--slate); max-width: 34em; }
+    section { padding: var(--section) 0; }
 
-    header, main, section, footer {
-      width: 100%;
-      max-width: 100%;
-      overflow-x: clip;
-      min-width: 0;
-    }
+    /* The slanted bars come from the bottle label. */
+    .bars { height: 22px; background: repeating-linear-gradient(115deg, var(--bar, var(--yellow)) 0 46px, transparent 46px 62px); }
+    .bars.blue { --bar: var(--blue); }
 
-    main {
-      isolation: isolate;
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      font: 700 16px/1 var(--sans); font-stretch: 105%;
+      padding: 17px 24px; border: 2px solid var(--ink); border-radius: 4px;
+      text-decoration: none; cursor: pointer;
+      transition: transform 160ms var(--ease), box-shadow 160ms var(--ease), background-color 160ms;
     }
+    .btn-main { background: var(--ink); color: #fff; box-shadow: 4px 4px 0 var(--yellow); }
+    .btn-main:hover { color: #fff; transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--yellow); }
+    .btn-main:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--yellow); }
+    .btn-plain { background: transparent; color: var(--ink); }
+    .btn-plain:hover { background: var(--ink); color: #fff; }
+    .btn .arrow { transition: transform 160ms var(--ease); }
+    .btn:hover .arrow { transform: translateX(3px); }
 
-    body > * {
-      max-width: 100%;
-    }
+    /* Header */
+    .site-head { position: sticky; top: 0; z-index: 50; background: rgba(245, 242, 234, 0.94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--rule); }
+    .site-head .wrap { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 68px; }
+    .site-head img { height: 34px; width: auto; }
+    .site-nav { display: flex; align-items: center; gap: 28px; }
+    .site-nav a:not(.btn) { color: var(--ink); text-decoration: none; font-size: 15px; font-weight: 500; padding: 8px 0; background: linear-gradient(var(--ink), var(--ink)) left bottom / 0 2px no-repeat; transition: background-size 200ms var(--ease); }
+    .site-nav a:not(.btn):hover { background-size: 100% 2px; }
+    .site-nav .btn { padding: 12px 16px; font-size: 14px; box-shadow: 3px 3px 0 var(--yellow); }
 
-    @supports not (overflow: clip) {
-      header, main, section, footer {
-        overflow-x: hidden;
-      }
-    }
+    /* Hero */
+    .hero { padding: clamp(32px, 4vw, 56px) 0 0; overflow: hidden; }
+    .hero-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: clamp(24px, 5vw, 72px); align-items: end; }
+    .hero-copy { padding-bottom: clamp(40px, 5vw, 64px); }
+    .hero h1 em { font-style: normal; display: block; color: var(--slate); font-weight: 500; font-stretch: 100%; letter-spacing: -0.015em; font-size: 0.52em; line-height: 1.2; margin-top: 18px; }
+    .hero .lede { margin-top: 28px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 36px; }
+    .hero-facts { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 0 36px; margin-top: 44px; padding-top: 22px; border-top: 1px solid var(--rule); }
+    .hero-facts dt { font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .hero-facts dd { font-weight: 700; font-size: 18px; margin-top: 2px; }
+    .hero-shot { position: relative; align-self: stretch; display: flex; align-items: flex-end; justify-content: center; min-height: 460px; }
+    .hero-shot::before { content: ""; position: absolute; inset: 9% 0 0 0; background: var(--yellow); }
+    .hero-shot::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 22px; background: repeating-linear-gradient(115deg, var(--black) 0 46px, transparent 46px 62px); }
+    .hero-shot img { position: relative; z-index: 1; height: min(64vh, 600px); width: auto; margin-bottom: 22px; filter: drop-shadow(0 26px 22px rgba(12, 13, 16, 0.32)); }
 
-    #testimonials-container {
-      overscroll-behavior-x: contain;
-      -webkit-overflow-scrolling: touch;
+    @media (prefers-reduced-motion: no-preference) {
+      .hero-copy > * { animation: rise 640ms var(--ease) both; }
+      .hero-copy > :nth-child(2) { animation-delay: 70ms; }
+      .hero-copy > :nth-child(3) { animation-delay: 140ms; }
+      .hero-copy > :nth-child(4) { animation-delay: 210ms; }
+      .hero-copy > :nth-child(5) { animation-delay: 280ms; }
+      .hero-shot img { animation: settle 820ms var(--ease) both; }
     }
+    @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+    @keyframes settle { from { opacity: 0; transform: translateY(28px); } }
 
-    @keyframes float {
-  0% { transform: translateY(0px); }
-  50% { transform: translateY(-10px); }
-  100% { transform: translateY(0px); }
-}
+    /* What is in the bottle */
+    .contents-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); gap: clamp(32px, 6vw, 96px); align-items: start; margin-top: 48px; }
+    .ledger li { display: grid; grid-template-columns: 190px 1fr; gap: 20px; padding: 20px 0; border-top: 1px solid var(--rule); }
+    .ledger li:last-child { border-bottom: 1px solid var(--rule); }
+    .ledger b { font-weight: 700; }
+    .ledger span { color: var(--slate); }
+    .ledger small { display: block; font-family: var(--mono); font-size: 12px; color: var(--muted); margin-top: 6px; }
+    .facts { background: #fff; border: 2px solid var(--black); padding: 18px 20px 20px; color: #000; }
+    .facts h3 { font-size: 30px; font-weight: 900; font-stretch: 100%; letter-spacing: -0.01em; text-transform: uppercase; line-height: 1; }
+    .facts p { font-size: 15px; line-height: 1.45; }
+    .facts .bar { border-top: 8px solid #000; margin: 8px 0; }
+    .facts .thin { border-top: 1px solid #000; margin: 6px 0; }
+    .facts .row { display: flex; justify-content: space-between; gap: 12px; font-size: 15px; }
+    .facts .row.head { font-weight: 800; }
+    .facts .other { margin-top: 12px; font-size: 14px; }
 
-.animate-float {
-  animation: float 6s ease-in-out infinite;
-}
-    /* Hide scrollbar for Chrome, Safari and Opera */
-    .hide-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    /* Hide scrollbar for IE, Edge and  Firefox */
-    .hide-scrollbar {
-      -ms-overflow-style: none;  /* IE and Edge */
-      scrollbar-width: none;  /* Firefox */
-    }
-    .glass-panel {
-      background: rgba(255, 255, 255, 0.1);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-    }
+    /* Lab report */
+    .lab { background: var(--black); color: #f3f1ea; padding: 0; }
+    .lab .inner { padding: var(--section) 0; }
+    .lab .label { color: var(--yellow); }
+    .lab h2 { color: #fff; }
+    .lab .lede { color: #c9c7bf; margin-top: 22px; }
+    .lab a { color: var(--yellow); }
+    .lab a:hover { color: #fff; }
+    .lab-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 380px); gap: clamp(32px, 5vw, 80px); align-items: start; margin-top: 56px; }
+    .lab table { width: 100%; border-collapse: collapse; font-family: var(--mono); font-size: 14px; }
+    .lab caption { text-align: left; font-family: var(--sans); font-weight: 700; font-size: 18px; color: #fff; padding-bottom: 12px; }
+    .lab th { text-align: left; font-weight: 400; color: #8f8d86; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; padding: 8px 12px 8px 0; border-bottom: 1px solid #3a3b40; }
+    .lab td { padding: 11px 12px 11px 0; border-bottom: 1px solid #26272b; }
+    .lab td:first-child { font-family: var(--sans); font-size: 16px; color: #fff; }
+    .lab .ok { color: #6fdc9f; }
+    .lab table + table { margin-top: 44px; }
+    .lab-note { margin-top: 28px; font-size: 15px; color: #b3b1a9; border-left: 3px solid var(--yellow); padding-left: 16px; max-width: 40em; }
+    .report { display: block; background: #fff; padding: 10px; transform: rotate(1.2deg); transition: transform 240ms var(--ease); }
+    .report:hover { transform: rotate(0deg) scale(1.02); }
+    .report img { width: 100%; }
+    .report-meta { margin-top: 22px; display: grid; gap: 6px; font-family: var(--mono); font-size: 13px; color: #b3b1a9; }
+    .report-meta b { color: #fff; font-weight: 500; }
 
-    html {
-      scroll-behavior: smooth;
-    }
+    /* Coating */
+    .coat-grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(32px, 6vw, 96px); align-items: start; }
+    .coat-grid .lede { margin-top: 24px; }
+    .path { counter-reset: step; border-left: 2px solid var(--ink); }
+    .path li { counter-increment: step; position: relative; padding: 0 0 36px 36px; }
+    .path li:last-child { padding-bottom: 0; }
+    .path li::before { content: counter(step); position: absolute; left: -17px; top: -2px; width: 32px; height: 32px; border-radius: 50%; background: var(--ink); color: #fff; font: 500 14px/32px var(--mono); text-align: center; }
+    .path li:last-child::before { background: var(--yellow); color: var(--ink); }
+    .path p { color: var(--slate); margin-top: 6px; }
+    .take { margin-top: 44px; background: var(--yellow); padding: 24px 26px; }
+    .take h3 { margin-bottom: 6px; }
 
-    img {
-      max-width: 100%;
+    /* Owner */
+    .owner { background: var(--card); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+    .owner-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: clamp(32px, 6vw, 96px); align-items: start; }
+    .owner-text p { margin-top: 22px; font-size: 19px; line-height: 1.6; color: var(--slate); max-width: 33em; }
+    .owner-text p:first-of-type { color: var(--ink); }
+    .sign { margin-top: 28px; font-weight: 700; }
+    .sign span { display: block; font-weight: 400; color: var(--muted); font-size: 15px; }
+    .contact { border: 2px solid var(--ink); background: var(--paper); }
+    .contact div { padding: 18px 22px; border-bottom: 1px solid var(--rule); }
+    .contact div:last-child { border-bottom: 0; }
+    .contact dt { font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .contact dd { font-size: 18px; font-weight: 600; margin-top: 4px; }
+    .contact dd a { color: var(--ink); }
+    .contact dd small { display: block; font-size: 14px; font-weight: 400; color: var(--muted); margin-top: 4px; }
+
+    /* Questions */
+    .qa-grid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(32px, 6vw, 96px); align-items: start; }
+    .qa-grid .lede { margin-top: 24px; }
+    .rating { margin-top: 32px; display: flex; align-items: baseline; gap: 14px; }
+    .rating b { font-size: 64px; font-weight: 800; font-stretch: 112%; line-height: 1; letter-spacing: -0.03em; }
+    .rating span { color: var(--muted); font-size: 15px; line-height: 1.4; }
+    details { border-top: 1px solid var(--ink); }
+    details:last-of-type { border-bottom: 1px solid var(--ink); }
+    summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 20px; padding: 22px 0; font-weight: 700; font-size: 19px; line-height: 1.3; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; font: 400 24px/1 var(--mono); flex: none; transition: transform 200ms var(--ease); }
+    details[open] summary::after { transform: rotate(45deg); }
+    summary:hover { color: var(--blue-ink); }
+    details p { padding: 0 48px 24px 0; color: var(--slate); max-width: 38em; }
+    details p + p { margin-top: -10px; }
+
+    /* Reading */
+    .reading { padding-top: 0; }
+    .reading ol { margin-top: 28px; border-top: 1px solid var(--rule); }
+    .reading li { display: grid; grid-template-columns: 1fr auto; gap: 8px 32px; padding: 18px 0; border-bottom: 1px solid var(--rule); align-items: baseline; }
+    .reading li a { font-weight: 600; color: var(--ink); }
+    .reading li a:hover { color: var(--blue-ink); }
+    .reading li span { font-family: var(--mono); font-size: 13px; color: var(--muted); }
+    .reading p { margin-top: 18px; font-size: 15px; color: var(--muted); max-width: 44em; }
+
+    /* Close + footer */
+    .close { background: var(--yellow); padding: clamp(56px, 7vw, 96px) 0; }
+    .close .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 28px; }
+    .close h2 { max-width: 14em; }
+    .close .btn-main { box-shadow: 4px 4px 0 #fff; }
+    .close .btn-main:hover { box-shadow: 6px 6px 0 #fff; }
+    footer { background: var(--black); color: #b3b1a9; font-size: 14px; }
+    footer .wrap { padding-top: 44px; padding-bottom: 44px; display: grid; grid-template-columns: 1fr 1fr; gap: 28px 48px; }
+    footer a { color: #fff; }
+    footer .fda { border: 1px solid #3a3b40; padding: 16px 18px; line-height: 1.55; }
+    footer .who { line-height: 1.7; }
+
+    @media (max-width: 900px) {
+      .hero-grid, .contents-grid, .lab-grid, .coat-grid, .owner-grid, .qa-grid { grid-template-columns: minmax(0, 1fr); }
+      .hero-copy { padding-bottom: 8px; }
+      .hero-shot { min-height: 0; margin: 0 calc(var(--gutter) * -1); }
+      .hero-shot img { height: 440px; }
+      .site-nav a:not(.btn) { display: none; }
+      .lab-grid aside { max-width: 420px; }
+      footer .wrap { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      body { font-size: 16px; }
+      .hero-facts { grid-template-columns: 1fr 1fr; gap: 18px 24px; }
+      .hero-actions .btn { width: 100%; justify-content: center; }
+      .ledger li { grid-template-columns: 1fr; gap: 4px; }
+      .lab table { font-size: 12.5px; }
+      .lab td:first-child { font-size: 14px; }
+      .lab .hide-s { display: none; }
+      .reading li { grid-template-columns: 1fr; }
+      details p { padding-right: 0; }
+      .close .btn { width: 100%; justify-content: center; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; animation: none !important; }
     }
   </style>
-  
 </head>
-<body class="min-h-screen w-full max-w-full bg-[#f8fafc] font-sans text-[#0f172a] overflow-x-hidden antialiased">
+<body>
+  <a class="skip" href="#main">Skip to content</a>
 
-  <!-- 2. Header/Navbar -->
-  <header class="w-full bg-white/95 backdrop-blur-md flex items-center justify-center px-4 sm:px-6 lg:px-12 py-3 sm:py-4 sticky top-0 z-50 border-b border-indigo-100 shadow-sm">
-    <div class="flex items-center justify-center cursor-pointer">
-      <img 
-        src="assets/images/Logo.png" 
-        alt="Fitnoura"
-        class="h-10 sm:h-12 md:h-14 lg:h-16 w-auto object-contain"
-      />
+  <header class="site-head">
+    <div class="wrap">
+      <a href="#top" aria-label="FitNoura, top of page"><img src="assets/images/Logo.png" alt="FitNoura" width="1285" height="545"></a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="#lab-report">Lab report</a>
+        <a href="#coating">The coating</a>
+        <a href="#owner">Who owns FitNoura</a>
+        <a href="#questions">Questions</a>
+        <a class="btn btn-main" href="https://www.amazon.com/dp/B0FSP1BN8V" target="_blank" rel="noopener">Buy on Amazon</a>
+      </nav>
     </div>
   </header>
 
-  <!-- 3. Modern Dark Hero Section -->
-  <main class="relative bg-indigo-950 text-white pt-12 sm:pt-16 lg:pt-20 pb-16 sm:pb-24 lg:pb-32 px-4 sm:px-6 lg:px-12 overflow-hidden">
-    <!-- Decorative background elements -->
-    <div class="absolute top-0 right-0 w-[260px] h-[260px] sm:w-[420px] sm:h-[420px] lg:w-[600px] lg:h-[600px] bg-sky-500/20 rounded-full blur-[70px] sm:blur-[100px] lg:blur-[120px] pointer-events-none transform translate-x-1/4 -translate-y-1/3"></div>
-    <div class="absolute bottom-0 left-0 w-[240px] h-[240px] sm:w-[380px] sm:h-[380px] lg:w-[500px] lg:h-[500px] bg-indigo-600/30 rounded-full blur-[70px] sm:blur-[90px] lg:blur-[100px] pointer-events-none transform -translate-x-1/3 translate-y-1/3"></div>
-
-    <div class="max-w-[1200px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-10 sm:gap-12 lg:gap-16 items-center relative z-10">
-      
-      <!-- Left Text -->
-      <div class="max-w-[600px] mx-auto lg:mx-0 text-center lg:text-left">
-        <div class="inline-flex justify-center lg:justify-start mb-5 sm:mb-6">
-          <p class="text-sky-300 text-[10px] sm:text-[12px] font-bold border border-sky-400/30 bg-sky-500/10 px-3 sm:px-4 py-1.5 rounded-full uppercase tracking-widest flex items-center">
-            <i data-lucide="shield-check" class="w-4 h-4 mr-2"></i> Enteric-Coated • 95%+ Pure
-          </p>
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-h">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <span class="label">Dietary supplement · 30 capsules</span>
+          <h1 id="hero-h">Enteric coated lactoferrin, 300&nbsp;mg. <em>Made in the USA, with the lab report on this page.</em></h1>
+          <p class="lede">One freeze-dried bovine lactoferrin capsule a day. The shell is built to stay closed in stomach acid and open in the small intestine.</p>
+          <div class="hero-actions">
+            <a class="btn btn-main" href="https://www.amazon.com/dp/B0FSP1BN8V" target="_blank" rel="noopener">Buy on Amazon <span class="arrow" aria-hidden="true">→</span></a>
+            <a class="btn btn-plain" href="#lab-report">Read the lab report</a>
+          </div>
+          <dl class="hero-facts">
+            <div><dt>Per capsule</dt><dd>300 mg</dd></div>
+            <div><dt>Supply</dt><dd>30 days</dd></div>
+            <div><dt>Lot 125 tested</dt><dd>17 June 2026</dd></div>
+          </dl>
         </div>
-        
-        <h1 class="text-[34px] sm:text-[46px] lg:text-[60px] leading-[1.08] font-black text-white mb-5 sm:mb-6 tracking-tight">
-          Advanced Lactoferrin for Gut & Immune Health <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 to-indigo-400"> - Delivered Where It Matters</span>
-        </h1>
-        
-        <p class="text-base sm:text-[18px] text-indigo-100/80 mb-8 sm:mb-10 leading-[1.7] font-medium">
-          300mg of 95%+ pure lactoferrin in enteric-coated capsules designed to release in the intestines for optimal absorption and effectiveness.
-        </p>
+        <div class="hero-shot">
+          <img src="assets/images/bottle.webp" alt="Black FitNoura bottle. The label reads Freeze Dried Premium Lactoferrin 300 mg, 30 delayed release capsules, Made in USA." width="697" height="1500" fetchpriority="high">
+        </div>
       </div>
+    </section>
 
-      <!-- Right Image/Graphic -->
-      <div class="relative min-h-[300px] sm:min-h-[380px] lg:min-h-[420px] flex items-center justify-center lg:justify-end">    
-<div class="relative w-full max-w-[300px] sm:max-w-[380px] lg:max-w-[420px] mx-auto overflow-hidden rounded-3xl">
-
-  <!-- Glow (clean, centered) -->
-  <div class="absolute inset-0 flex items-center justify-center">
-    <div class="w-56 h-56 sm:w-72 sm:h-72 lg:w-80 lg:h-80 bg-gradient-to-tr from-cyan-400/25 via-blue-500/25 to-indigo-600/25 blur-3xl rounded-full"></div>
-  </div>
-
-  <!-- Single glass card -->
-  <div class="absolute inset-0 bg-white/5 backdrop-blur-xl rounded-3xl border border-white/10 z-10"></div>
-
-  <!-- Product (FIXED) -->
-  <img 
-    src="assets/images/FitNoura-Final-Main-Image.png" 
-    alt="Fitnoura Lactoferrin bottle"
-    class="relative z-20 w-full max-h-[300px] sm:max-h-[380px] lg:max-h-[420px] object-contain mx-auto block drop-shadow-[0_30px_60px_rgba(0,0,0,0.5)]"
-  />
-
-  <!-- Badge (INSIDE container now) -->
-  <div class="absolute top-4 right-4 sm:top-5 sm:right-5 bg-sky-500 text-indigo-950 px-2.5 sm:px-3 py-1 rounded-full text-[10px] sm:text-xs font-black shadow-lg z-30">
-    95%+ Potency
-  </div>
-
-</div>
-
+    <section id="contents" aria-labelledby="contents-h">
+      <div class="wrap">
+        <span class="label">What is in the bottle</span>
+        <h2 id="contents-h">Three ingredients, all of them on the label</h2>
+        <div class="contents-grid">
+          <ul class="ledger">
+            <li><b>Lactoferrin, 300 mg</b><span>A protein from cow's milk, freeze dried, from grass-fed herds. In the raw powder, lactoferrin makes up at least 95% of the protein.<small>Source: raw material supplier's specification sheet</small></span></li>
+            <li><b>Microcrystalline cellulose</b><span>A plant fibre that fills the rest of the capsule so each one holds the same dose. We list it because it is a filler, and you should know it is there.</span></li>
+            <li><b>The capsule</b><span>A delayed-release vegetarian shell with an enteric coating. No gelatin.</span></li>
+            <li><b>Allergen</b><span>Contains milk. Gluten free and non-GMO.</span></li>
+            <li><b>Made in</b><span>The USA, in a GMP-certified facility, by a contract manufacturer.</span></li>
+          </ul>
+          <div class="facts" role="group" aria-label="Supplement Facts">
+            <h3>Supplement Facts</h3>
+            <p>Serving size: 1 capsule<br>Servings per container: 30</p>
+            <div class="bar"></div>
+            <div class="row head"><span>Amount per serving</span><span>%DV</span></div>
+            <div class="thin"></div>
+            <div class="row"><span>Lactoferrin <br>(from bovine milk, freeze dried)</span><span>300&nbsp;mg&nbsp;&nbsp;*</span></div>
+            <div class="bar"></div>
+            <p>* Daily Value (DV) not established.</p>
+            <p class="other"><b>Other ingredients:</b> microcrystalline cellulose, delayed release veggie capsules (enteric coated). <b>Contains:</b> milk.</p>
           </div>
         </div>
       </div>
+    </section>
 
-    </div>
+    <section class="lab" id="lab-report" aria-labelledby="lab-h">
+      <div class="bars" aria-hidden="true"></div>
+      <div class="inner">
+        <div class="wrap">
+          <span class="label">Independent lab report · Lot 125</span>
+          <h2 id="lab-h">Heavy metals and microbes, tested by a lab we don't own.</h2>
+          <p class="lede">Ethos Analytics Laboratory in Phoenix, Arizona tested capsules from lot 125 in June 2026. Every line passed. The numbers below are copied from the signed report, and the report itself is beside them.</p>
+
+          <div class="lab-grid">
+            <div>
+              <table>
+                <caption>Heavy metals, ICP-MS (USP &lt;233&gt;)</caption>
+                <thead><tr><th scope="col">Metal</th><th scope="col">Result</th><th scope="col" class="hide-s">Detection limit</th><th scope="col">Daily limit</th><th scope="col">Status</th></tr></thead>
+                <tbody>
+                  <tr><td>Arsenic</td><td>below 0.010 ppm</td><td class="hide-s">0.005 ppm</td><td>10 mcg</td><td class="ok">Pass</td></tr>
+                  <tr><td>Cadmium</td><td>below 0.010 ppm</td><td class="hide-s">0.005 ppm</td><td>4.1 mcg</td><td class="ok">Pass</td></tr>
+                  <tr><td>Lead</td><td>below 0.010 ppm</td><td class="hide-s">0.005 ppm</td><td>0.5 mcg</td><td class="ok">Pass</td></tr>
+                  <tr><td>Mercury</td><td>below 0.010 ppm</td><td class="hide-s">0.005 ppm</td><td>0.3 mcg</td><td class="ok">Pass</td></tr>
+                </tbody>
+              </table>
+
+              <table>
+                <caption>Microbes (USP &lt;2021&gt;, &lt;2022&gt;)</caption>
+                <thead><tr><th scope="col">Test</th><th scope="col">Result</th><th scope="col">Limit</th><th scope="col">Status</th></tr></thead>
+                <tbody>
+                  <tr><td>Total aerobic plate</td><td>&lt;200 CFU/g</td><td>&lt;100,000 CFU/g</td><td class="ok">Pass</td></tr>
+                  <tr><td>Coliform</td><td>&lt;20 CFU/g</td><td>&lt;100 CFU/g</td><td class="ok">Pass</td></tr>
+                  <tr><td>Enterobacteriaceae</td><td>&lt;20 CFU/g</td><td>&lt;100 CFU/g</td><td class="ok">Pass</td></tr>
+                  <tr><td>Yeast and mold</td><td>&lt;20 CFU/g</td><td>&lt;1,000 CFU/g</td><td class="ok">Pass</td></tr>
+                  <tr><td>E. coli</td><td>Negative in 10 g</td><td>Negative in 10 g</td><td class="ok">Pass</td></tr>
+                  <tr><td>Salmonella</td><td>Negative in 10 g</td><td>Negative in 10 g</td><td class="ok">Pass</td></tr>
+                  <tr><td>Staphylococcus aureus</td><td>Negative in 10 g</td><td>Negative in 10 g</td><td class="ok">Pass</td></tr>
+                </tbody>
+              </table>
+
+              <p class="lab-note">What this report does not cover: it does not measure how much lactoferrin is in a capsule. The 300 mg dose is the manufacturer's fill weight, and the 95% figure comes from the raw material supplier.</p>
+            </div>
+
+            <aside>
+              <a class="report" href="assets/images/ethos-lab-report-lot-125.png" target="_blank" rel="noopener">
+                <img src="assets/images/ethos-lab-report-lot-125-preview.webp" alt="Certificate of Analysis from Ethos Analytics for FitNoura Premium Lactoferrin 300 mg, lot 125, signed by the laboratory director on 17 June 2026. Opens full size." width="900" height="1158" loading="lazy">
+              </a>
+              <div class="report-meta">
+                <span><b>Lab</b> Ethos Analytics Laboratory, Phoenix AZ</span>
+                <span><b>Accreditation</b> ISO/IEC 17025, no. 117798</span>
+                <span><b>Sample</b> 26EA0610-021, lot 125</span>
+                <span><b>Completed</b> 17 June 2026</span>
+                <a href="assets/images/ethos-lab-report-lot-125.png" target="_blank" rel="noopener">Open the full report</a>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </div>
+      <div class="bars blue" aria-hidden="true"></div>
+    </section>
+
+    <section id="coating" aria-labelledby="coating-h">
+      <div class="wrap coat-grid">
+        <div>
+          <span class="label">The coating</span>
+          <h2 id="coating-h">It looks like a plain capsule. The coating is the shell.</h2>
+          <p class="lede">Two buyers wrote on Amazon that these don't look enteric coated. They are right about the look. An enteric coating on a capsule is clear, so a coated shell and an uncoated one look the same in your hand.</p>
+          <p class="lede">The older label only said "delayed release". The next label run prints "enteric coated" on the front. The capsule is the same one.</p>
+        </div>
+        <div>
+          <ol class="path">
+            <li><h3>You swallow it whole</h3><p>With 8 to 12 oz of water, with or without food.</p></li>
+            <li><h3>Stomach: the shell stays closed</h3><p>Lactoferrin is a protein, and stomach acid breaks proteins down. The coating is there to hold the capsule shut through this stage.</p></li>
+            <li><h3>Small intestine: the shell opens</h3><p>Conditions there are much less acidic. The coating dissolves and the powder is released.</p></li>
+          </ol>
+          <div class="take">
+            <h3>Don't open the capsule</h3>
+            <p>Emptying the powder into water skips the coating, which is the part you paid for. If the capsule is too large for you to swallow, write to us before you open one.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="owner" id="owner" aria-labelledby="owner-h">
+      <div class="wrap owner-grid">
+        <div class="owner-text">
+          <span class="label">Who owns FitNoura</span>
+          <h2 id="owner-h">Owned by a family in India, made in the USA</h2>
+          <p>I'm Fanindra Chaubey. I started FitNoura and I own it with my family. We run the brand from India.</p>
+          <p>We don't own a factory. A contract manufacturer in the United States fills and bottles the capsules, an independent lab in Arizona tests them, and Amazon ships them from its US warehouses.</p>
+          <p>A buyer once wrote that our old website hid all of this, and that they stopped trusting the product when they found out for themselves. They had a point, so it is written here now. If you want to know anything else about how this product is made, ask me.</p>
+          <p class="sign">Fanindra Chaubey <span>Founder, FitNoura</span></p>
+        </div>
+        <dl class="contact">
+          <div><dt>Email</dt><dd><a href="mailto:support@fitnoura.com">support@fitnoura.com</a></dd></div>
+          <div><dt>Phone, US</dt><dd><a href="tel:+14697300305">+1 469 730 0305</a><small>Also the number for reporting an adverse event</small></dd></div>
+          <div><dt>US mailing address</dt><dd>304 S. Jones Blvd<br>Las Vegas, NV 89107</dd></div>
+          <div><dt>Sold on</dt><dd><a href="https://www.amazon.com/dp/B0FSP1BN8V" target="_blank" rel="noopener">Amazon.com</a><small>We don't sell from this website</small></dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section id="questions" aria-labelledby="questions-h">
+      <div class="wrap qa-grid">
+        <div>
+          <span class="label">Questions buyers asked</span>
+          <h2 id="questions-h">Answers to the reviews, including the hard ones.</h2>
+          <div class="rating">
+            <b>4.1</b>
+            <span>out of 5 from 48 ratings on Amazon,<br>December 2026</span>
+          </div>
+          <p class="lede"><a href="https://www.amazon.com/product-reviews/B0FSP1BN8V" target="_blank" rel="noopener">Read every review on Amazon</a>, the one-star ones too.</p>
+        </div>
+        <div>
+          <details open>
+            <summary>Is it really enteric coated? The bottle doesn't say so.</summary>
+            <p>Yes. The capsules are delayed-release vegetarian shells with an enteric coating, and the ingredient list says so. Bottles printed before the label change say "delayed release" on the front. The new label says "enteric coated".</p>
+          </details>
+          <details>
+            <summary>Is it third-party tested?</summary>
+            <p>Yes. Lot 125 was tested by Ethos Analytics for four heavy metals and seven microbial measures, and passed all of them. <a href="#lab-report">The full report is on this page.</a></p>
+          </details>
+          <details>
+            <summary>Is FitNoura a US company?</summary>
+            <p>No. FitNoura is owned by an Indian family business. The product is made, bottled and tested in the USA. <a href="#owner">Names and contact details are here.</a></p>
+          </details>
+          <details>
+            <summary>The capsules are large. Can I open them?</summary>
+            <p>Please don't. Opening the capsule removes the coating. Take it whole with a full glass of water.</p>
+          </details>
+          <details>
+            <summary>How do I take it?</summary>
+            <p>One capsule a day, swallowed whole with 8 to 12 oz of water, with or without food.</p>
+          </details>
+          <details>
+            <summary>Who should check with a doctor first?</summary>
+            <p>Anyone who is pregnant, nursing or taking medication. The capsules contain milk, so they are not for people with a milk allergy.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="reading" aria-labelledby="reading-h">
+      <div class="wrap">
+        <span class="label">Further reading</span>
+        <h3 id="reading-h">Three published reviews of lactoferrin research</h3>
+        <ol>
+          <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2915836/" target="_blank" rel="noopener">Lactoferrin as a natural immune modulator</a><span>Actor, Hwang, Kruzel · Current Pharmaceutical Design, 2009</span></li>
+          <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7551115/" target="_blank" rel="noopener">Lactoferrin from bovine milk: a protective companion for life</a><span>Superti · Nutrients, 2020</span></li>
+          <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5681489/" target="_blank" rel="noopener">Lactoferrin in a context of inflammation-induced pathology</a><span>Kruzel, Zimecki, Actor · Frontiers in Immunology, 2017</span></li>
+        </ol>
+        <p>These are review papers about lactoferrin in general. None of them studied FitNoura capsules, and we did not pay for or take part in any of them.</p>
+      </div>
+    </section>
+
+    <section class="close" aria-labelledby="close-h">
+      <div class="wrap">
+        <h2 id="close-h">30 capsules, one a day.</h2>
+        <a class="btn btn-main" href="https://www.amazon.com/dp/B0FSP1BN8V" target="_blank" rel="noopener">See today's price on Amazon <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+    </section>
   </main>
 
-  <!-- 4. Dedicated Product Showcase (New Look) -->
-  <section class="py-16 sm:py-20 lg:py-24 bg-[#f8fafc] px-4 sm:px-6">
-    <div class="max-w-[1200px] mx-auto">
-      <div class="text-center mb-16">
-        <h2 class="text-sky-600 font-bold tracking-widest uppercase text-sm mb-2">Our Formulas</h2>
-        <h3 class="text-2xl sm:text-3xl md:text-4xl font-black text-indigo-950">Choose Which Supplement You Need</h3>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-10 lg:gap-16 max-w-[1000px] mx-auto">
-        <!-- Product 1 -->
-        <div class="bg-white rounded-[1.5rem] sm:rounded-[2rem] p-5 sm:p-8 shadow-sm border border-indigo-50 flex flex-col hover:shadow-xl transition-all duration-300 group">
-          <div class="bg-indigo-50 rounded-2xl h-[200px] sm:h-[240px] flex items-center justify-center p-4 sm:p-6 mb-6 sm:mb-8 relative overflow-hidden group-hover:bg-indigo-100 transition-colors">
-            <span class="absolute top-4 left-4 bg-white text-indigo-900 text-xs font-black px-3 py-1 rounded-full shadow-sm">Core Formula</span>
-<img 
-  src="assets/images/FitNoura-Final-Main-Image.png" 
-  alt="Fitnoura Lactoferrin bottle"
-  class="w-full max-h-[170px] sm:max-h-[200px] object-contain rounded-xl mx-auto block"
-/>          
-</div>
-          <h4 class="text-xl sm:text-2xl font-black text-indigo-950 mb-2">FitNoura Lactoferrin 300mg</h4>
-<div class="flex items-center gap-3 mt-2">
-  <span class="text-sky-600 text-xl sm:text-2xl font-extrabold">$34.95</span>
-  <span class="text-gray-400 line-through text-base sm:text-lg">$39.95</span>
-  <span class="text-green-500 text-sm font-bold">SAVE 13%</span>
-</div>
-          <p class="text-slate-600 mb-8 flex-grow leading-relaxed">A premium lactoferrin supplement formulated to support gut health, immune balance, and iron regulation using advanced delayed-release technology.</p>
-         <button 
-  onclick="window.open('https://www.amazon.com/gp/product/B0FSP1BN8V', '_blank')"
-  class="w-full bg-indigo-950 hover:bg-indigo-800 text-white font-bold py-4 rounded-xl transition-colors">
-  Buy on Amazon
-</button>
-        </div>
-
-        <!-- Product 2 -->
-        <div class="bg-white rounded-[1.5rem] sm:rounded-[2rem] p-5 sm:p-8 shadow-sm border border-indigo-50 flex flex-col hover:shadow-xl transition-all duration-300 group">
-          <div class="bg-sky-50 rounded-2xl h-[200px] sm:h-[240px] flex items-center justify-center p-4 sm:p-6 mb-6 sm:mb-8 relative overflow-hidden group-hover:bg-sky-100 transition-colors">
-            <span class="absolute top-4 left-4 bg-indigo-950 text-white text-xs font-black px-3 py-1 rounded-full shadow-sm">Coming Soon</span>
-          <div class="flex flex-col items-center justify-center h-[200px] rounded-xl bg-gradient-to-br from-indigo-100 to-indigo-50">
-
-  <span class="text-xs font-bold text-indigo-500 mb-2 tracking-widest">
-    NEXT PRODUCT
-  </span>
-
-  <span class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-indigo-900 opacity-90">
-    Coming Soon
-  </span>
-
-</div>
-          </div>
-          <h4 class="text-xl sm:text-2xl font-black text-indigo-950 mb-2">FitNoura Pure Fisetin 500mg</h4>
-          <div class="flex items-center space-x-3 mb-4">
-            <p class="text-sky-600 font-black text-xl">$59.95</p>
-            <p class="text-slate-400 font-medium line-through decoration-slate-300">$79.95</p>
-          </div>
-          <p class="text-slate-600 mb-8 flex-grow leading-relaxed">A powerful antioxidant supplement designed to support cellular health and healthy aging. Formulated for daily use to promote overall wellness and vitality.</p>
-          <div class="hidden">
-  <button class="bg-sky-500 text-white px-6 py-3 rounded-lg font-semibold">
-    Notify Me
-  </button>
-</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 5. Feature Grid (Modernized) -->
-  <section class="py-12 sm:py-16 bg-white border-y border-indigo-50">
-    <div class="max-w-[1200px] mx-auto px-4 sm:px-6">
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-8">
-        <div class="flex flex-col items-center text-center p-5 sm:p-6 rounded-2xl hover:bg-indigo-50/50 transition-colors">
-          <div class="w-16 h-16 bg-indigo-100 rounded-2xl flex items-center justify-center mb-4 text-indigo-600 transform rotate-3">
-            <i data-lucide="activity" class="w-8 h-8" stroke-width="1.5"></i>
-          </div>
-          <span class="font-bold text-indigo-950">Gut Health Support</span>
-<span class="text-sm text-slate-500 mt-1">Supports microbiome balance and digestive comfort</span>
-        </div>
-        <div class="flex flex-col items-center text-center p-5 sm:p-6 rounded-2xl hover:bg-sky-50/50 transition-colors">
-          <div class="w-16 h-16 bg-sky-100 rounded-2xl flex items-center justify-center mb-4 text-sky-600 transform -rotate-3">
-            <i data-lucide="thermometer" class="w-8 h-8" stroke-width="1.5"></i>
-          </div>
-          <span class="font-bold text-indigo-950">Immune Function</span>
-<span class="text-sm text-slate-500 mt-1">Supports normal immune response</span>
-        </div>
-        <div class="flex flex-col items-center text-center p-5 sm:p-6 rounded-2xl hover:bg-indigo-50/50 transition-colors">
-          <div class="w-16 h-16 bg-indigo-100 rounded-2xl flex items-center justify-center mb-4 text-indigo-600 transform rotate-3">
-            <i data-lucide="shield-check" class="w-8 h-8" stroke-width="1.5"></i>
-          </div>
-          <span class="font-bold text-indigo-950">Iron Balance</span>
-<span class="text-sm text-slate-500 mt-1">Helps regulate iron absorption</span>
-        </div>
-        <div class="flex flex-col items-center text-center p-5 sm:p-6 rounded-2xl hover:bg-sky-50/50 transition-colors">
-          <div class="w-16 h-16 bg-sky-100 rounded-2xl flex items-center justify-center mb-4 text-sky-600 transform -rotate-3">
-            <i data-lucide="flask-conical" class="w-8 h-8" stroke-width="1.5"></i>
-          </div>
-          <span class="font-bold text-indigo-950">Targeted Delivery</span>
-<span class="text-sm text-slate-500 mt-1">Enteric coating protects effectiveness</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 6. Suboptimal Strategy (Redesigned as Dark/Split Section) -->
-  <section class="py-16 sm:py-20 lg:py-24 bg-indigo-950 px-4 sm:px-6 text-white overflow-hidden relative">
-    <!-- Decor -->
-    <div class="absolute top-0 right-0 w-[260px] h-[260px] sm:w-[400px] sm:h-[400px] bg-sky-500/10 rounded-full blur-[70px] sm:blur-[80px] pointer-events-none"></div>
-
-    <div class="max-w-[1200px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-10 sm:gap-12 lg:gap-16 items-center relative z-10">
-      <div class="order-2 lg:order-1">
-        <h2 class="text-[28px] sm:text-[36px] lg:text-[42px] font-black mb-5 sm:mb-6 leading-tight">
-          Why <span class="text-sky-400">Absorption Matters</span>
-        </h2>
-        <p class="text-indigo-200 text-base sm:text-[18px] mb-8 sm:mb-10 leading-relaxed">
-          Not all lactoferrin supplements are delivered the same. Standard capsules may break down in stomach acid before reaching the intestines.
-          FitNoura uses enteric-coated capsules designed to protect lactoferrin and release it where your body can better utilize it.
-        </p>
-      </div>
-
-      <div class="order-1 lg:order-2 relative h-[300px] sm:h-[420px] lg:h-full lg:min-h-[500px] rounded-3xl overflow-hidden border-4 border-indigo-900 shadow-2xl">
-        <img 
-  src="assets/images/Stomach-Gut.png" 
-  alt="Enteric coating absorption process"
-  class="w-full h-full object-contain rounded-xl group-hover:scale-105 transition-transform duration-500"
-/>
-<div class="absolute inset-0 bg-indigo-900/30"></div> <div class="absolute inset-0 bg-gradient-to-t from-indigo-950 via-transparent to-transparent"></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 7. How Fitnoura works (Clean White Section) -->
-  <section class="py-16 sm:py-20 lg:py-24 bg-white px-4 sm:px-6">
-    <div class="max-w-[1200px] mx-auto flex flex-col lg:flex-row items-center gap-10 sm:gap-14 lg:gap-16">
-      
-      <!-- Text Content First for new rhythm -->
-      <div class="w-full lg:w-1/2">
-        <h2 class="text-sky-600 font-bold tracking-widest uppercase text-sm mb-2">The Mechanism</h2>
-        <h3 class="text-[30px] sm:text-[38px] lg:text-[44px] font-black text-indigo-950 mb-5 sm:mb-6 leading-tight">
-          How Lactoferrin Supports Your Body
-        </h3>
-        <p class="text-slate-600 mb-8 text-base sm:text-[18px] leading-relaxed">
-          Lactoferrin is a naturally occurring protein involved in immune defense and iron metabolism. It interacts with the gut environment and supports the body’s natural balance.
-        </p>
-        
-        <div class="bg-sky-50 border-l-4 border-sky-500 p-6 rounded-r-2xl mb-8">
-          <p class="font-bold text-indigo-900">FitNoura supports key biological functions through:</p>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div class="flex items-center space-x-3 bg-white border border-indigo-50 p-4 rounded-xl shadow-sm">
-            <div class="bg-indigo-100 p-1.5 rounded-lg text-indigo-600"><i data-lucide="check" class="w-4 h-4"></i></div>
-            <span class="font-bold text-sm text-indigo-950">Supports Gut Microbiome Balance</span>
-          </div>
-          <div class="flex items-center space-x-3 bg-white border border-indigo-50 p-4 rounded-xl shadow-sm">
-            <div class="bg-indigo-100 p-1.5 rounded-lg text-indigo-600"><i data-lucide="check" class="w-4 h-4"></i></div>
-            <span class="font-bold text-sm text-indigo-950">Supports Normal Immune Response</span>
-          </div>
-          <div class="flex items-center space-x-3 bg-white border border-indigo-50 p-4 rounded-xl shadow-sm">
-            <div class="bg-indigo-100 p-1.5 rounded-lg text-indigo-600"><i data-lucide="check" class="w-4 h-4"></i></div>
-            <span class="font-bold text-sm text-indigo-950">Helps Regulate Iron Absorption</span>
-          </div>
-          <div class="flex items-center space-x-3 bg-white border border-indigo-50 p-4 rounded-xl shadow-sm">
-            <div class="bg-indigo-100 p-1.5 rounded-lg text-indigo-600"><i data-lucide="check" class="w-4 h-4"></i></div>
-            <span class="font-bold text-sm text-indigo-950">Designed for Targeted Intestinal Delivery</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Refined Venn Diagram visualization -->
-      <div class="w-full lg:w-1/2 flex justify-center py-10 relative">
-        <div class="relative w-[280px] h-[280px] sm:w-[360px] sm:h-[360px]">
-          <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[170px] h-[170px] sm:w-[220px] sm:h-[220px] rounded-full bg-indigo-100 mix-blend-multiply flex items-start justify-center pt-6 sm:pt-8 border-2 border-indigo-200">
-            <span class="text-[13px] font-bold text-indigo-900">Gut Health</span>
-          </div>
-          <div class="absolute top-1/2 -translate-y-1/2 left-0 w-[170px] h-[170px] sm:w-[220px] sm:h-[220px] rounded-full bg-sky-100 mix-blend-multiply flex items-center justify-start pl-6 sm:pl-8 border-2 border-sky-200">
-            <span class="text-[13px] font-bold text-indigo-900 max-w-[60px] leading-tight">Diet</span>
-          </div>
-          <div class="absolute top-1/2 -translate-y-1/2 right-0 w-[170px] h-[170px] sm:w-[220px] sm:h-[220px] rounded-full bg-indigo-50 mix-blend-multiply flex items-center justify-end pr-6 sm:pr-8 border-2 border-indigo-200">
-            <span class="text-[13px] font-bold text-indigo-900">Lifestyle</span>
-          </div>
-          <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[170px] h-[170px] sm:w-[220px] sm:h-[220px] rounded-full bg-sky-50 mix-blend-multiply flex items-end justify-center pb-6 sm:pb-8 border-2 border-sky-200">
-            <span class="text-[13px] font-bold text-indigo-900 max-w-[70px] text-center leading-tight">Environment</span>
-          </div>
-          
-          <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-10 bg-indigo-600 w-[120px] h-[120px] sm:w-[160px] sm:h-[160px] rounded-full shadow-2xl flex items-center justify-center border-4 border-white">
-            <span class="text-white font-black tracking-wide text-[13px] sm:text-[16px] text-center px-3 sm:px-4">Gut &<br>Immune Balance</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 8. Clinically Researched Ingredients (Redesigned Grid) -->
-  <section class="py-16 sm:py-20 lg:py-24 bg-sky-50 px-4 sm:px-6 border-t border-sky-100">
-    <div class="max-w-[1200px] mx-auto">
-      <div class="text-center mb-16 max-w-[800px] mx-auto">
-        <h2 class="text-indigo-600 font-bold tracking-widest uppercase text-sm mb-2">The Label</h2>
-        <h3 class="text-[28px] sm:text-[36px] lg:text-[40px] font-black text-indigo-950 leading-tight">
-          Backed by Scientific Research
-        </h3>
-      </div>
-
-<div class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-8">
-
-  <!-- Study 1 -->
-  <div class="bg-white p-5 sm:p-8 rounded-[1.5rem] sm:rounded-[2rem] shadow-sm hover:shadow-xl transition-all duration-300 border border-white hover:border-sky-200">
-    <div class="flex items-center space-x-4 mb-6">
-      <div class="w-14 h-14 bg-indigo-50 rounded-2xl flex items-center justify-center text-indigo-600">
-        <i data-lucide="shield-check" class="w-7 h-7"></i>
-      </div>
-      <div>
-        <h4 class="font-black text-[20px] text-indigo-950">Immune & Antimicrobial Activity</h4>
-        <span class="text-sky-600 font-bold text-sm">Peer-reviewed study</span>
-      </div>
-    </div>
-    <a href="https://publisherspanel.com/api/files/view/2146.pdf" target="_blank" class="text-sky-600 font-medium underline">
-      View Study →
-    </a>
-  </div>
-
-  <!-- Study 2 -->
-  <div class="bg-white p-5 sm:p-8 rounded-[1.5rem] sm:rounded-[2rem] shadow-sm hover:shadow-xl transition-all duration-300 border border-white hover:border-sky-200">
-    <div class="flex items-center space-x-4 mb-6">
-      <div class="w-14 h-14 bg-sky-50 rounded-2xl flex items-center justify-center text-sky-600">
-        <i data-lucide="activity" class="w-7 h-7"></i>
-      </div>
-      <div>
-        <h4 class="font-black text-[20px] text-indigo-950">Gut Microbiome Support</h4>
-        <span class="text-sky-600 font-bold text-sm">Clinical research</span>
-      </div>
-    </div>
-    <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2915836/" target="_blank" class="text-sky-600 font-medium underline">
-      View Study →
-    </a>
-  </div>
-
-  <!-- Study 3 -->
-  <div class="bg-white p-5 sm:p-8 rounded-[1.5rem] sm:rounded-[2rem] shadow-sm hover:shadow-xl transition-all duration-300 border border-white hover:border-sky-200">
-    <div class="flex items-center space-x-4 mb-6">
-      <div class="w-14 h-14 bg-indigo-50 rounded-2xl flex items-center justify-center text-indigo-600">
-        <i data-lucide="droplet" class="w-7 h-7"></i>
-      </div>
-      <div>
-        <h4 class="font-black text-[20px] text-indigo-950">Iron Regulation & Absorption</h4>
-        <span class="text-sky-600 font-bold text-sm">Scientific study</span>
-      </div>
-    </div>
-    <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7551115/" target="_blank" class="text-sky-600 font-medium underline">
-      View Study →
-    </a>
-  </div>
-
-  <!-- Study 4 -->
-  <div class="bg-white p-5 sm:p-8 rounded-[1.5rem] sm:rounded-[2rem] shadow-sm hover:shadow-xl transition-all duration-300 border border-white hover:border-sky-200">
-    <div class="flex items-center space-x-4 mb-6">
-      <div class="w-14 h-14 bg-sky-50 rounded-2xl flex items-center justify-center text-sky-600">
-        <i data-lucide="flame" class="w-7 h-7"></i>
-      </div>
-      <div>
-        <h4 class="font-black text-[20px] text-indigo-950">Inflammatory Response</h4>
-        <span class="text-sky-600 font-bold text-sm">Published research</span>
-      </div>
-    </div>
-    <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5681489/" target="_blank" class="text-sky-600 font-medium underline">
-      View Study →
-    </a>
-  </div>
-
-</div>
-  </section>
-
-  <!-- 10. Testimonials (Redesigned as Modern Slider) -->
-  <section class="py-16 sm:py-20 lg:py-24 bg-white overflow-hidden relative">
-    <div class="max-w-[1200px] mx-auto px-4 sm:px-6 mb-10 sm:mb-16 flex justify-between items-end">
-      <div>
-        <h2 class="text-sky-600 font-bold tracking-widest uppercase text-sm mb-2">Real Results</h2>
-        <h3 class="text-[28px] sm:text-[36px] lg:text-[40px] font-black text-indigo-950 tracking-tight">From verified Amazon customers</h3>
-      </div>
-      <div class="hidden md:flex space-x-3">
-        <button id="scroll-left" class="w-12 h-12 rounded-full border-2 border-indigo-100 flex items-center justify-center text-indigo-600 hover:bg-indigo-50 hover:border-indigo-200 transition-all">
-          <i data-lucide="arrow-left" class="w-5 h-5"></i>
-        </button>
-        <button id="scroll-right" class="w-12 h-12 rounded-full border-2 border-indigo-100 flex items-center justify-center text-indigo-600 hover:bg-indigo-50 hover:border-indigo-200 transition-all">
-          <i data-lucide="arrow-right" class="w-5 h-5"></i>
-        </button>
-      </div>
-    </div>
-      
-    <div class="relative max-w-[1400px] mx-auto">
-      <div id="testimonials-container" class="flex gap-5 sm:gap-8 overflow-x-auto pb-10 sm:pb-12 snap-x snap-mandatory px-4 sm:px-6 md:px-20 hide-scrollbar scroll-smooth">
-        
-        <!-- Testimonial -->
-        <div class="bg-slate-50 p-6 sm:p-10 rounded-3xl min-w-[calc(100vw-2rem)] sm:min-w-[340px] max-w-[380px] flex-shrink-0 snap-center flex flex-col border-t-4 border-sky-500">
-          <div class="flex text-[#fbbf24] mb-6">
-            <i data-lucide="star" class="w-5 h-5 fill-current"></i><i data-lucide="star" class="w-5 h-5 fill-current"></i><i data-lucide="star" class="w-5 h-5 fill-current"></i><i data-lucide="star" class="w-5 h-5 fill-current"></i><i data-lucide="star" class="w-5 h-5 fill-current"></i>
-          </div>
-          <h4 class="font-black text-[20px] text-indigo-950 mb-4">" Love having this for everyday support"</h4>
-          <p class="text-slate-600 text-[16px] leading-[1.7] mb-8 flex-grow">"I’ve been using this lactoferrin supplement as part of my wellness routine and really like it. It feels good to have something that supports both immunity and gut health in one. The delayed release capsules make it easy on my stomach, and I’ve had no issues with digestion. I love that it’s made from grass-fed bovine lactoferrin and low in lactose. It's a clean, quality option if you're looking to support your immune system."</p>
-          <div class="flex items-center pt-6 border-t border-slate-200">
-            <div class="w-10 h-10 rounded-full bg-indigo-100 flex items-center justify-center text-indigo-600 font-bold mr-3">VB</div>
-            <div>
-              <div class="font-bold text-indigo-950">Melissa S</div>
-              <div class="text-sky-500 text-xs font-bold flex items-center"><i data-lucide="check-circle-2" class="w-3 h-3 mr-1"></i> Verified</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="bg-slate-50 p-6 sm:p-10 rounded-3xl min-w-[calc(100vw-2rem)] sm:min-w-[340px] max-w-[380px] flex-shrink-0 snap-center flex flex-col border-t-4 border-indigo-600">
-          <div class="flex text-[#fbbf24] mb-6">
-            <i data-lucide="star" class="w-5 h-5 fill-current"></i><i data-lucide="star" class="w-5 h-5 fill-current"></i><i data-lucide="star" class="w-5 h-5 fill-current"></i><i data-lucide="star" class="w-5 h-5 fill-current"></i><i data-lucide="star" class="w-5 h-5 fill-current"></i>
-          </div>
-          <h4 class="font-black text-[20px] text-indigo-950 mb-4">"Solid Immune and Gut Support"</h4>
-          <p class="text-slate-600 text-[16px] leading-[1.7] mb-8 flex-grow">"The FitNoura Lactoferrin 300mg supplement provides a straightforward way to add lactoferrin to a daily routine. Each capsule contains 300mg of freeze-dried lactoferrin from grass-fed bovine sources, with low lactose content that makes it easier on the stomach for those sensitive to dairy. Lactoferrin is known for its ability to bind iron, which may help maintain a balanced gut environment and contribute to overall digestive comfort."</p>
-          <div class="flex items-center pt-6 border-t border-slate-200">
-            <div class="w-10 h-10 rounded-full bg-sky-100 flex items-center justify-center text-sky-600 font-bold mr-3">KJ</div>
-            <div>
-              <div class="font-bold text-indigo-950">KM</div>
-              <div class="text-sky-500 text-xs font-bold flex items-center"><i data-lucide="check-circle-2" class="w-3 h-3 mr-1"></i> Verified</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="bg-slate-50 p-6 sm:p-10 rounded-3xl min-w-[calc(100vw-2rem)] sm:min-w-[340px] max-w-[380px] flex-shrink-0 snap-center flex flex-col border-t-4 border-sky-500">
-          <div class="flex text-[#fbbf24] mb-6">
-            <i data-lucide="star" class="w-5 h-5 fill-current"></i><i data-lucide="star" class="w-5 h-5 fill-current"></i><i data-lucide="star" class="w-5 h-5 fill-current"></i><i data-lucide="star" class="w-5 h-5 fill-current"></i><i data-lucide="star" class="w-5 h-5 fill-current"></i>
-          </div>
-          <h4 class="font-black text-[20px] text-indigo-950 mb-4">" Good, clean, effective immune support"</h4>
-          <p class="text-slate-600 text-[16px] leading-[1.7] mb-8 flex-grow">"This supplement has very little, if any, smell. It also has no taste after first putting it in my mouth or after swallowing it. I did not experience any aftertaste while taking this supplement for a full 30 days. The capsules were larger than what I was expecting them to be, but I didn't have any problems swallowing them. I always took the pills with at least 8 ounces of water, just to make sure that they didn't get stuck on their way down."</p>
-          <div class="flex items-center pt-6 border-t border-slate-200">
-            <div class="w-10 h-10 rounded-full bg-indigo-100 flex items-center justify-center text-indigo-600 font-bold mr-3">DM</div>
-            <div>
-              <div class="font-bold text-indigo-950">Sam</div>
-              <div class="text-sky-500 text-xs font-bold flex items-center"><i data-lucide="check-circle-2" class="w-3 h-3 mr-1"></i> Verified</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="bg-slate-50 p-6 sm:p-10 rounded-3xl min-w-[calc(100vw-2rem)] sm:min-w-[340px] max-w-[380px] flex-shrink-0 snap-center flex flex-col border-t-4 border-indigo-600">
-          <div class="flex text-[#fbbf24] mb-6">
-            <i data-lucide="star" class="w-5 h-5 fill-current"></i><i data-lucide="star" class="w-5 h-5 fill-current"></i><i data-lucide="star" class="w-5 h-5 fill-current"></i><i data-lucide="star" class="w-5 h-5 fill-current"></i><i data-lucide="star" class="w-5 h-5 fill-current"></i>
-          </div>
-          <h4 class="font-black text-[20px] text-indigo-950 mb-4">"Easy To Ingest"</h4>
-          <p class="text-slate-600 text-[16px] leading-[1.7] mb-8 flex-grow">"These are easy to take and have no taste that I can tell. I can't speak to their effectiveness but they are easy to swallow."</p>
-          <div class="flex items-center pt-6 border-t border-slate-200">
-            <div class="w-10 h-10 rounded-full bg-sky-100 flex items-center justify-center text-sky-600 font-bold mr-3">MJ</div>
-            <div>
-              <div class="font-bold text-indigo-950">Carolyn</div>
-              <div class="text-sky-500 text-xs font-bold flex items-center"><i data-lucide="check-circle-2" class="w-3 h-3 mr-1"></i> Verified</div>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- 11. Supporting Your Health (Sky Blue Theme) -->
-  <section class="py-16 sm:py-20 lg:py-24 bg-sky-100 px-4 sm:px-6 relative">
-    <div class="max-w-[1200px] mx-auto grid grid-cols-1 md:grid-cols-2 gap-10 sm:gap-16 items-center">
-      
-      <div>
-        <h2 class="text-[30px] sm:text-[40px] lg:text-[48px] font-black text-indigo-950 mb-5 sm:mb-6 leading-tight">
-          Supporting Your Health, <span class="text-sky-600">Long-Term.</span>
-        </h2>
-        
-        <div class="space-y-4">
-          <div class="bg-white p-4 sm:p-6 rounded-2xl flex items-start sm:items-center shadow-sm">
-            <div class="w-10 h-10 sm:w-12 sm:h-12 bg-indigo-50 rounded-xl flex items-center justify-center text-indigo-600 font-black text-lg sm:text-xl mr-4 sm:mr-6 flex-shrink-0">1</div>
-            <div>
-              <h4 class="font-bold text-indigo-950 text-lg">Order Fitnoura today</h4>
-              <p class="text-slate-500 text-sm">Take Fitnoura consistently each day to support your gut and immune balance.</p>
-            </div>
-          </div>
-          <div class="bg-white p-4 sm:p-6 rounded-2xl flex items-start sm:items-center shadow-sm">
-            <div class="w-10 h-10 sm:w-12 sm:h-12 bg-sky-50 rounded-xl flex items-center justify-center text-sky-600 font-black text-lg sm:text-xl mr-4 sm:mr-6 flex-shrink-0">2</div>
-            <div>
-              <h4 class="font-bold text-indigo-950 text-lg">Let Your Body Respond</h4>
-              <p class="text-slate-500 text-sm">Lactoferrin works with your body’s natural systems to support balance over time.</p>
-            </div>
-          </div>
-          <div class="bg-white p-4 sm:p-6 rounded-2xl flex items-start sm:items-center shadow-sm">
-            <div class="w-10 h-10 sm:w-12 sm:h-12 bg-indigo-50 rounded-xl flex items-center justify-center text-indigo-600 font-black text-lg sm:text-xl mr-4 sm:mr-6 flex-shrink-0">3</div>
-            <div>
-              <h4 class="font-bold text-indigo-950 text-lg">Stay Consistent</h4>
-              <p class="text-slate-500 text-sm">Long-term results come from steady, daily use and not quick fixes.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-<div class="relative h-[320px] sm:h-[480px] lg:h-[600px] rounded-[2rem] sm:rounded-[3rem] overflow-hidden shadow-2xl">
-
-  <img 
-    src="assets/images/Lady-Taking-Capsule.png" 
-    alt="Taking supplement as part of daily routine"
-    class="absolute inset-0 w-full h-full object-cover"
-  />
-
-  <!-- Gradient overlay for depth + readability -->
-  <div class="absolute inset-0 bg-gradient-to-t from-indigo-900/60 via-indigo-900/25 to-transparent"></div>
-
-</div>
-  </section>
-
-  <!-- 12. Guarantee Section (Dark Variant) -->
-  <section class="py-16 sm:py-20 lg:py-24 bg-indigo-950 text-white px-4 sm:px-6">
-    <div class="max-w-[1200px] mx-auto flex flex-col md:flex-row items-center gap-10 sm:gap-16">
-      
-      <div class="w-full md:w-1/2 relative">
-         <div class="relative h-[320px] sm:h-[420px] lg:h-[500px] rounded-3xl overflow-hidden shadow-[0_0_50px_rgba(14,165,233,0.3)] border-2 border-indigo-800">
-         <img 
-  src="assets/images/Doctor-patient.png" 
-  alt="Doctor consulting patient"
-  class="absolute inset-0 w-full h-full object-cover opacity-85"
-/>
-<div class="absolute inset-0 bg-indigo-900/25"></div>
-         </div>
-         <div class="absolute bottom-3 right-3 sm:-bottom-8 sm:-right-8 w-[130px] h-[130px] sm:w-[180px] sm:h-[180px] lg:w-[200px] lg:h-[200px] bg-sky-500 rounded-full flex flex-col items-center justify-center p-4 transform rotate-12 shadow-2xl border-4 sm:border-8 border-indigo-950">
-            <span class="text-indigo-950 font-black text-2xl sm:text-3xl uppercase tracking-tighter">95%+</span>
-            <span class="text-indigo-950 font-bold uppercase text-sm mt-1">Potency</span>
-         </div>
-      </div>
-
-      <div class="w-full md:w-1/2">
-        <h2 class="text-sky-400 font-bold tracking-widest uppercase text-sm mb-4">Our Promise</h2>
-        <h3 class="text-[32px] sm:text-[40px] font-black mb-5 sm:mb-6 leading-tight">Quality You Can Trust</h3>
-        <p class="text-indigo-200 mb-8 sm:mb-10 leading-relaxed text-base sm:text-[18px]">
-          Manufactured in the USA in a certified facility and tested for purity and consistency. FitNoura is designed to deliver reliable, high-quality supplementation you can trust daily.
-        </p>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- 13. Footer -->
-  <footer class="bg-indigo-950 text-white pt-14 sm:pt-20 pb-8 px-4 sm:px-6">
-    <div class="max-w-[600px] mx-auto flex flex-col items-center text-center mb-12 border-b border-indigo-900 pb-12">
-      
-      <!-- Logo -->
-<div class="flex items-center">
-  <img 
-    src="assets/images/Logo.png" 
-    alt="Fitnoura"
-    class="h-12 sm:h-14 md:h-16 object-contain"
-  />
-</div>
-        
-      </div>
-
-    </div>
-
-    <!-- FDA Disclaimer & Bottom Bar -->
-    <div class="max-w-[1200px] mx-auto flex flex-col justify-center items-center text-[12px] text-indigo-300/60 font-medium">
-      <div class="mb-4 max-w-lg text-center">
-        *These statements have not been evaluated by the FDA. These products are not intended to diagnose, treat, cure or prevent any disease.
-      </div>
-      <div class="flex flex-col sm:flex-row gap-2 sm:gap-6 text-center">
-        <span>© 2026 Fitnoura. All rights reserved.</span>
-      </div>
+  <footer>
+    <div class="wrap">
+      <p class="fda">Supports healthy immune functions.* <br>* These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure, or prevent any disease.</p>
+      <p class="who">FitNoura is family owned and run from India.<br>
+        US mail: 304 S. Jones Blvd, Las Vegas, NV 89107<br>
+        <a href="mailto:support@fitnoura.com">support@fitnoura.com</a> · <a href="tel:+14697300305">+1 469 730 0305</a><br>
+        © 2026 FitNoura</p>
     </div>
   </footer>
 
-  <!-- Script to initialize icons and handle carousel logic -->
-  <script>
-    // Initialize Lucide Icons
-    lucide.createIcons();
-
-    // Testimonial Carousel Scrolling Logic
-    document.addEventListener('DOMContentLoaded', () => {
-      const scrollContainer = document.getElementById('testimonials-container');
-      const scrollLeftBtn = document.getElementById('scroll-left');
-      const scrollRightBtn = document.getElementById('scroll-right');
-
-      if (scrollContainer && scrollLeftBtn && scrollRightBtn) {
-        scrollLeftBtn.addEventListener('click', () => {
-          scrollContainer.scrollBy({ left: -400, behavior: 'smooth' });
-        });
-
-        scrollRightBtn.addEventListener('click', () => {
-          scrollContainer.scrollBy({ left: 400, behavior: 'smooth' });
-        });
-      }
-    });
-
-    
-<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2341c2f6b99e40089e05b013e8d4295d"}'></script><!-- End Cloudflare Web Analytics -->
-    
-    // No touchmove/page-scroll lock is used here. CSS handles horizontal overflow so vertical scrolling stays smooth.
-
-  </script>
-  
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "2341c2f6b99e40089e05b013e8d4295d"}'></script>
 </body>
 </html>
